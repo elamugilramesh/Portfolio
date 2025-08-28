@@ -1,13 +1,84 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global font: italic, but headings/buttons/nav are normal */
+body,
+html {
+  font-family: "Inter", "Segoe UI", "Arial", sans-serif;
+  font-style: italic;
+  background: linear-gradient(108deg, #f7fafc 0%, #e5e9f2 60%, #f7fafd 100%);
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+nav,
+.not-italic,
+button,
+.font-bold,
+.font-semibold,
+label,
+input,
+textarea,
+select {
+  font-style: normal !important;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* Subtle glass effect with soft cool tones */
+.glass-effect {
+  backdrop-filter: blur(15px) saturate(175%);
+  -webkit-backdrop-filter: blur(15px) saturate(175%);
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.9),
+    rgba(236, 242, 248, 0.68)
+  );
+  border-radius: 1rem;
+  border: 1px solid rgba(164, 174, 200, 0.18);
+  box-shadow: 0 3px 30px 0 rgba(145, 158, 171, 0.08);
+}
+
+/* Subtle animated border for key cards */
+.animated-gradient-border {
+  border: 2px solid;
+  border-image: linear-gradient(90deg, #90a4ae 0%, #b0bec5 50%, #90a4ae 100%) 1;
+  animation: bordergradientmove 16s linear infinite;
+  border-radius: 1rem;
+}
+@keyframes bordergradientmove {
+  100% {
+    border-image: linear-gradient(270deg, #90a4ae 0%, #b0bec5 50%, #90a4ae 100%)
+      1;
+    filter: none;
+  }
+}
+
+/* Card shadow hover effect */
+.animated-card {
+  transition: box-shadow 0.4s cubic-bezier(0.37, 1.26, 0.6, 0.91),
+    transform 0.13s;
+}
+.animated-card:hover,
+.animated-card:focus-within {
+  box-shadow: 0 8px 40px 0 #90a4ae30, 0 2px 8px -1px #b0bec540;
+  transform: translateY(-2px) scale(1.015);
+}
+
+/* Fade-in effect */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(44px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-in-up {
+  opacity: 0;
+  animation: fadeInUp 1s cubic-bezier(0.37, 1.26, 0.6, 0.91) forwards;
 }
